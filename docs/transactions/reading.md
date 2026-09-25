@@ -11,6 +11,11 @@ sidebar_label: Reading transactions
 
 Scope: `core:transactions:read`
 
+You can read a transaction you are a party to: its `fromAccountId` or
+`toAccountId` is your account. Admins can read any. A card terminal can read a
+payment its own tap made. Any other reference answers `404`, exactly as one that
+does not exist.
+
 ```json
 {
   "data": {
@@ -51,6 +56,9 @@ Returns `404` when the reference is unknown.
 ### `GET /api/v1/Transaction/account/{accountId}`
 
 Scope: `core:transactions:read`
+
+Your own account only (`accountId` is your user id); admins can read any. Any
+other account answers `404`.
 
 | Parameter | In | Default | Notes |
 | --- | --- | --- | --- |
