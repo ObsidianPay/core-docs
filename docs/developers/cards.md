@@ -27,7 +27,19 @@ whole wallet balance, and its spend caps are what contain the loss if it is stol
   "frozenAt": null,
   "perTxnCap": 250.00,
   "dailyCap": 800.00,
-  "lifetimeCap": null
+  "lifetimeCap": null,
+  "online": {
+    "enabled": true,
+    "mode": "CODE_ONLY",
+    "codeByEmail": true,
+    "codeByAuthenticator": true,
+    "perOnlineTxnCap": 200.00,
+    "perOnlineEmailTxnCap": null,
+    "emailCodeCapInForce": 125.00,
+    "frozen": false,
+    "frozenAt": null,
+    "frozenReason": null
+  }
 }
 ```
 
@@ -60,7 +72,7 @@ Scope: `core:cards:read`. Returns `404` when the card is not the caller's.
 
 ### `POST /api/v1/cards`
 
-Scope: `core:cards:create`. Administrative.
+Obsidian Pay staff only: cards are issued by Obsidian Pay, not requested through the API.
 
 | Field | Type | Notes |
 | --- | --- | --- |
@@ -158,8 +170,56 @@ prompt. Apply the same order in your client.
 
 ### `POST /api/v1/cards/{cardId}/block`
 
-Scope: `core:cards:manage`. Administrative and permanent. A blocked card cannot be
-unblocked; issue a replacement instead.
+Obsidian Pay staff only, and permanent. A blocked card cannot be unblocked; a replacement is issued
+instead.
+
+## Online payments
+
+A card pays online (on `checkout.obsidianpay.bz`, through the [Payments API](./payments-api.md)) only
+when its `online` block allows it. Every card starts with online payments **off**.
+
+| Field | Meaning |
+| --- | --- |
+| `enabled` | Online payments on or off |
+| `mode` | How payments are confirmed. `CODE_ONLY` (a one-time code) is the only mode today |
+| `codeByEmail` | An emailed code may confirm a payment |
+| `codeByAuthenticator` | A code from the holder's authenticator may confirm a payment |
+| `perOnlineTxnCap` | Online per-payment limit; `null` uses the card's `perTxnCap` |
+| `perOnlineEmailTxnCap` | Limit for payments confirmed by an emailed code; `null` uses the platform default |
+| `emailCodeCapInForce` | The emailed-code limit that applies now (BZ$125 by default) |
+| `frozen`, `frozenAt`, `frozenReason` | An online stop, and why (below) |
+
+### `PUT /api/v1/cards/{cardId}/online`
+
+```json
+{ "enabled": true, "mode": "CODE_ONLY", "codeByEmail": true, "codeByAuthenticator": true }
+```
+
+Switching on, changing the mode, or allowing a method that was off needs a
+[step-up grant](./step-up.md) in `X-Step-Up`, and an enrolled authenticator. Switching off keeps the
+mode and methods, so switching back on restores them. Switching on needs a mode and at least one
+method.
+
+### `PUT /api/v1/cards/{cardId}/online/limits`
+
+```json
+{ "perOnlineTxnCap": 200.00, "perOnlineEmailTxnCap": 100.00 }
+```
+
+Replaces both. The emailed-code limit can't be higher than the online limit. Raising either limit in
+force needs a step-up grant; lowering never does.
+
+### `POST /api/v1/cards/{cardId}/online/unfreeze`
+
+Clears an online stop and its counters. Needs a step-up grant. An online stop happens by itself:
+
+| `frozenReason` | Why |
+| --- | --- |
+| `CODE_LOCK` | Three wrong codes in a row, emailed or authenticator |
+| `REPORTED` | The holder used "this wasn't me" in a payment email |
+| `ABUSE` | Too many attempts with the card's number and the wrong name |
+
+The card itself is unaffected: it still pays at terminals.
 
 ## Error codes
 
@@ -170,3 +230,5 @@ unblocked; issue a replacement instead.
 | `core::tessera::limits::invalid` | 400 | Cap combination rejected |
 | `core::tessera::unusable` | 400 | Card cannot be used to pay, for example frozen |
 | `core::tessera::update::fail` | 500 | Write failed, nothing changed |
+| `core::tessera::online::invalid` | 400 | Online settings or limits rejected, for example no method allowed, or the emailed-code limit above the online limit |
+| `core::tessera::activate::locked` | 429 | Five wrong numbers: activation of this card is locked for 15 minutes |

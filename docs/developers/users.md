@@ -68,6 +68,45 @@ Requires a signed-in caller.
 Use this to decide which controls to render. The API enforces the same rules on every
 call regardless of what the client shows.
 
+## Delete the account
+
+### `GET /api/v1/Users/me/deletion`
+
+Whether the signed-in account can be deleted now, and if not, everything to settle first, in the
+order to deal with it.
+
+```json
+{
+  "data": {
+    "canDelete": false,
+    "blockers": [
+      { "reason": "balance", "message": "Withdraw your balance first." },
+      { "reason": "totp_enrolled", "message": "Turn off two-step verification first." }
+    ],
+    "writeOff": 0
+  }
+}
+```
+
+| `reason` | Settle it by |
+| --- | --- |
+| `balance` | Withdrawing the balance |
+| `transactions_in_progress` | Waiting for payments in progress, and escrow holds, to finish |
+| `open_disputes` | Waiting for open disputes to close |
+| `totp_enrolled` | Turning two-step verification off |
+
+`writeOff` is a balance under BZ$0.01, too small for a bank to move, that deleting the account writes
+off. It is in JDX; `0` when there is none.
+
+### `DELETE /api/v1/Users/me`
+
+```json
+{ "password": "..." }
+```
+
+Permanently deletes the signed-in account. `409` while anything above is unsettled. A small balance
+under BZ$0.01 is written off.
+
 ## KYC webhook
 
 ### `POST /api/v1/Kyc/submit`

@@ -22,7 +22,7 @@ Scope: `core:transactions:create`
 | `cardId` | string | No | Attribute the purchase to one of the user's cards |
 
 ```bash
-curl -X POST https://api.obsidianpay.bz/api/v1/Transaction/purchase \
+curl -X POST https://obsidianpay.bz/api/v1/Transaction/purchase \
   -H 'Authorization: Bearer <token>' \
   -H 'Content-Type: application/json' \
   -d '{

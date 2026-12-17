@@ -30,7 +30,7 @@ Tokens are JWTs issued by the platform identity provider. Treat them as opaque.
 | `password` | string | Provider password policy applies |
 
 ```bash
-curl -X POST https://api.obsidianpay.bz/api/v1/Users/register \
+curl -X POST https://obsidianpay.bz/api/v1/Users/register \
   -H 'Content-Type: application/json' \
   -d '{
     "firstName": "Ana",

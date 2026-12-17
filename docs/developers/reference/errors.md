@@ -90,6 +90,8 @@ code, with the reason in the message after the last colon. See
 | `core::tessera::terminal::invalid` | 400 | Invalid terminal request |
 | `core::tessera::terminal::already_registered` | 409 | That UID is registered already |
 | `core::tessera::terminal::update::fail` | 500 | Terminal could not be updated |
+| `core::tessera::online::invalid` | 400 | Online settings or limits rejected. Message is safe to show |
+| `core::tessera::activate::locked` | 429 | Five wrong numbers: activation of this card is locked for 15 minutes |
 
 ## Disputes (`tribunal`)
 
@@ -102,6 +104,15 @@ code, with the reason in the message after the last colon. See
 | `core::tribunal::message::invalid` | 400 | Empty or oversized message |
 | `core::tribunal::message::create::fail` | 500 | Message could not be saved |
 | `core::tribunal::participant::invalid` | 403 | Caller is not a party to the case |
+
+## Maintenance (`lightswitch`)
+
+| Code | Status | Meaning |
+| --- | --- | --- |
+| `core::lightswitch::read_only` | 503 | The platform is read-only for maintenance: this call moves money. See [status](../health.md#platform-status) |
+| `core::lightswitch::blackout` | 503 | The platform is closed for maintenance |
+
+Both carry a `Retry-After` header when the end of the window is scheduled.
 
 ## Platform (`vault`)
 

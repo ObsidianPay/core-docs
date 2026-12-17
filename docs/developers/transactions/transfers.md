@@ -24,7 +24,7 @@ The sender is always the signed-in user. You cannot send on behalf of someone el
 ## Instant transfer
 
 ```bash
-curl -X POST https://api.obsidianpay.bz/api/v1/Transaction/p2p \
+curl -X POST https://obsidianpay.bz/api/v1/Transaction/p2p \
   -H 'Authorization: Bearer <token>' \
   -H 'X-Step-Up: <grant>' \
   -H 'Content-Type: application/json' \

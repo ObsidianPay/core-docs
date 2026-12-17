@@ -21,7 +21,7 @@ Scope: `core:transactions:create`. Requires [step-up verification](../step-up.md
 Bank details are supplied per request. There is no stored list of linked accounts.
 
 ```bash
-curl -X POST https://api.obsidianpay.bz/api/v1/Transaction/withdraw \
+curl -X POST https://obsidianpay.bz/api/v1/Transaction/withdraw \
   -H 'Authorization: Bearer <token>' \
   -H 'X-Step-Up: <grant>' \
   -H 'Content-Type: application/json' \

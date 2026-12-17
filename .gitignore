@@ -4,3 +4,8 @@ node_modules/
 .cache-loader/
 *.log
 
+
+# Generated from openapi/*.json by `npm run gen-api` (run by `npm run build`)
+docs/api/
+.tools/
+core-swagger.json

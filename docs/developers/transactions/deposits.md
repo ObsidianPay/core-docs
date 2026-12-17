@@ -26,7 +26,7 @@ Scope: `core:transactions:create`
 | `note` | string | Free text shown to the user |
 
 ```bash
-curl -X POST https://api.obsidianpay.bz/api/v1/Transaction/deposit \
+curl -X POST https://obsidianpay.bz/api/v1/Transaction/deposit \
   -H 'Authorization: Bearer <token>' \
   -H 'Content-Type: application/json' \
   -d '{ "amount": 500.00, "note": "Salary" }'

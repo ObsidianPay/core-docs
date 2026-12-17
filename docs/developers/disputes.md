@@ -102,8 +102,7 @@ once closed.
 
 ### `POST /api/v1/Dispute/{caseId}/resolve`
 
-Scope: `core:disputes:resolve`. Arbitrator action. Requires
-[step-up verification](./step-up.md).
+Obsidian Pay arbitrators only. Requires [step-up verification](./step-up.md).
 
 ```json
 { "releaseToRecipient": false, "resolutionReason": "No proof of delivery" }
@@ -114,20 +113,49 @@ Scope: `core:disputes:resolve`. Arbitrator action. Requires
 | `releaseToRecipient: true` | The recipient keeps the money |
 | `releaseToRecipient: false` | The sender is refunded by a reversing transaction |
 
-A refund appends a reversing entry rather than deleting anything, so the ledger keeps
-the full history. The response carries the reversing transaction's reference.
+A refund appends a reversing `UNDO` entry rather than deleting anything, so the ledger keeps the
+full history. The response carries the reversing transaction's reference. If the merchant has
+already [refunded](/merchants/refunds) part of a purchase, the `UNDO` returns only what is left.
 
-The same decision can be applied directly to a transaction with
-`POST /api/v1/Transaction/dispute/resolve`, which takes `referenceId`,
-`releaseToRecipient` and `resolutionReason`. Prefer the case endpoint when a case
-exists, since it also closes the thread.
+## Open a dispute
+
+### `POST /api/v1/Transaction/{referenceId}/dispute`
+
+Scope: `core:transactions:dispute`. The sender or the recipient of a protected (escrowed)
+transaction can dispute it while its protection window is open. Instant transactions can't be
+disputed.
+
+```json
+{ "reason": "The item never arrived" }
+```
+
+```json
+{
+  "data": {
+    "referenceId": "…",
+    "chainReferenceId": "…",
+    "state": "DISPUTED",
+    "message": "Dispute raised.",
+    "caseId": "5c1e…"
+  }
+}
+```
+
+The money stays held, the transaction moves to `DISPUTED`, and a case opens with its message thread.
+Use `caseId` with the endpoints above. In the rare case that the dispute was recorded but the case
+couldn't be, `caseId` is `null`: contact support with the `referenceId`.
+
+| Code | Status | Meaning |
+| --- | --- | --- |
+| `core::tribunal::case::already_open` | 409 | This transaction already has an open case |
+| `core::kineto::not_found` | 404 | Unknown transaction, or not yours |
 
 ## Live updates
 
 A SignalR hub pushes case activity so a thread does not need polling.
 
 ```
-wss://api.obsidianpay.bz/hubs/disputes
+wss://obsidianpay.bz/hubs/disputes
 ```
 
 Authenticate the connection with the same bearer token. Then join the cases you are

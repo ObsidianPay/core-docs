@@ -1,57 +1,66 @@
-# Obsidian Pay API documentation
+# Obsidian Pay documentation
 
-The public API reference, built with [Docusaurus](https://docusaurus.io). Content lives
-in `docs/` as Markdown.
+The documentation site for the whole Obsidian Pay platform, built with
+[Docusaurus](https://docusaurus.io), for four audiences:
+
+| Section | For | Content |
+| --- | --- | --- |
+| `docs/guides/` | People using Obsidian Pay | Wallet, card, paying online, security |
+| `docs/merchants/` | Businesses taking payments | Online payments, payment links, terminals, refunds, webhooks |
+| `docs/developers/` | Developers | Authentication, conventions, every Obsidian Pay API resource, the Payments API |
+| `docs/api/` | Everyone building | The generated API reference, with a request tester. Not committed |
 
 ## Run it
 
 ```bash
-cd docs/docusaurus
 npm install
+npm run gen-api    # generate the API reference from openapi/*.json
 npm start          # http://localhost:3000, hot reloads
 ```
 
 ## Build
 
 ```bash
-npm run build      # outputs to build/
+npm run build      # regenerates the API reference, then builds to build/
 npm run serve      # serve the built site locally
 ```
 
 `npm run build` fails on a broken internal link, so it is the check to run before
 merging documentation changes.
 
-## Layout
+## Updating the API reference
 
+The reference is generated from two OpenAPI files in `openapi/`, which
+`scripts/build-openapi.mjs` builds from each service's own spec. It keeps only what
+outside developers may call, and gives each endpoint its public name and summary.
+
+**Obsidian Pay API** (`openapi/core.json`), from ObsidianCore's Swagger:
+
+```bash
+dotnet tool install Swashbuckle.AspNetCore.Cli --version 10.3.1 --tool-path .tools
+dotnet build ../platform/core/ObsidianCore.Api
+# run from ObsidianCore.Api: the app reads its appsettings from the current directory
+(cd ../platform/core/ObsidianCore.Api && ASPNETCORE_ENVIRONMENT=Development \
+  ../../../docs/.tools/swagger tofile --output ../../../docs/core-swagger.json \
+  bin/Debug/net10.0/ObsidianCore.Api.dll v1)
+node scripts/build-openapi.mjs core core-swagger.json
 ```
-docs/                 page content
-  transactions/       one page per money operation
-  reference/          error codes, enums, changelog
-sidebars.ts           navigation
-docusaurus.config.ts  site config, fonts, navbar, footer
-src/css/custom.css    brand palette over the classic theme
-static/img/           logo and favicon, from the design system
+
+**Payments API** (`openapi/gateway.json`), from Orion's spec:
+
+```bash
+node scripts/build-openapi.mjs gateway ../payments/orion/api-reference/openapi_spec.json
 ```
+
+A new public endpoint has to be added to the list in `scripts/build-openapi.mjs`, or it
+is left out. The script fails if a listed endpoint has disappeared from the input.
 
 ## Writing
 
 - Keep the stock classic theme. It is what readers expect from a docs site.
-- One page per resource. Endpoint headings are written as `` `POST /api/v1/...` ``.
-- Document what a consumer needs: fields, an example, and what the failures mean.
-  Leave internal mechanics out unless they change how the API behaves.
-- Error tables list the code, the status and what the client should do.
-- Every request example is runnable `curl`. Every response example is a real shape.
-- No em dashes.
-
-## Keeping it accurate
-
-The API surface is defined by the controllers in `ObsidianCore.Api/Controllers/`, and
-`frontend_workspace/spec/swagger.json` is generated from them. When either changes,
-check these pages:
-
-| Change | Pages to update |
-| --- | --- |
-| New or changed endpoint | The resource page, plus `sidebars.ts` if it is a new page |
-| New error code | `docs/reference/errors.md` and the resource page |
-| New enum value | `docs/reference/enums.md` |
-| Behaviour change for consumers | `docs/reference/changelog.md` |
+- Guides and merchant pages are for people, not programmers: describe what they see in
+  the app and dashboard, not the API.
+- One page per resource in `developers/`. Endpoint headings are written as
+  `` `POST /api/v1/...` ``.
+- The API base is `https://obsidianpay.bz/api/v1`; the Payments API is
+  `https://orion.obsidianpay.bz`.
