@@ -9,6 +9,11 @@ Behaviour changes that affect API consumers. Newest first.
 
 ## 2026-12-18
 
+### A sandbox
+
+Both APIs now have a test copy at `https://sandbox.obsidianpay.bz`, and the API reference's request
+tester uses it by default. See [Sandbox](../sandbox.md).
+
 ### New API base URL
 
 The Obsidian Pay API is served from **`https://obsidianpay.bz/api/v1`**. Paths are unchanged:

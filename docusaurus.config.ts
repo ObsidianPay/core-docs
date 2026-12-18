@@ -176,6 +176,7 @@ const config: Config = {
           title: 'Developers',
           items: [
             { label: 'Overview', to: '/developers' },
+            { label: 'Sandbox', to: '/developers/sandbox' },
             { label: 'Authentication', to: '/developers/authentication' },
             { label: 'Obsidian Pay API', to: '/api/core/obsidian-pay-api' },
             { label: 'Payments API', to: '/api/gateway/obsidian-pay-payments-api' },

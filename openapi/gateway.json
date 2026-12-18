@@ -7,6 +7,10 @@
   },
   "servers": [
     {
+      "url": "https://sandbox.obsidianpay.bz",
+      "description": "Sandbox (test data)"
+    },
+    {
       "url": "https://orion.obsidianpay.bz",
       "description": "Production"
     }

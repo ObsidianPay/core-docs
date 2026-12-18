@@ -45,7 +45,7 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       label: 'Getting started',
       collapsed: false,
-      items: ['developers/authentication', 'developers/conventions', 'developers/step-up'],
+      items: ['developers/sandbox', 'developers/authentication', 'developers/conventions', 'developers/step-up'],
     },
     {
       type: 'category',

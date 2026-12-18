@@ -6,7 +6,9 @@ description: What to test, and check, before taking real payments.
 
 # Go-live checklist
 
-There's no separate test mode yet: test with a real card and small amounts.
+Build and test against the [sandbox](/developers/sandbox) first: same API, test data, and test codes
+that make payments succeed, fail or time out. Then switch to your live keys and run this list again
+with a real card and small amounts.
 
 | Try | Expect |
 | --- | --- |

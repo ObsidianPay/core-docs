@@ -19,9 +19,10 @@ Both are in the **[API reference](/api/core/obsidian-pay-api)**, where you can s
 from the page: open an endpoint, fill in its fields and your token or key, and press **Send API
 Request**.
 
-:::warning These are live
+:::tip Try it against test data
 
-There's no sandbox: requests sent from the reference move real money. Use small amounts.
+The reference sends to the [sandbox](./sandbox.md) unless you choose Production in its server list.
+Production requests are real, and can move real money.
 
 :::
 
@@ -67,6 +68,7 @@ curl https://obsidianpay.bz/api/v1/Users/<userId>/balance \
 
 | If you want to | Read |
 | --- | --- |
+| Test without real money | [Sandbox](./sandbox.md) |
 | Sign in and call a protected route | [Authentication](./authentication.md) |
 | Understand response and error shapes | [Conventions](./conventions.md) |
 | Handle the 403 that asks for a code | [Step-up verification](./step-up.md) |

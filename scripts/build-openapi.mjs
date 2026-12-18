@@ -245,7 +245,11 @@ if (which === 'core') {
       description:
         'Accounts, transactions, cards, disputes and terminals. Every route is under `https://obsidianpay.bz/api/v1`. Sign in with `POST /Users/login` and send the access token as `Authorization: Bearer <token>`.',
     },
-    servers: [{ url: 'https://obsidianpay.bz', description: 'Production' }],
+    // The sandbox first, so the request tester sends to test data unless you pick production.
+    servers: [
+      { url: 'https://sandbox.obsidianpay.bz', description: 'Sandbox (test data)' },
+      { url: 'https://obsidianpay.bz', description: 'Production' },
+    ],
     tags: CORE_TAGS.map(([name, description]) => ({ name, description })),
     paths,
     components: { ...spec.components },
@@ -279,7 +283,10 @@ if (which === 'core') {
       description:
         'For merchants: take payments on your site, refund them, and follow them with webhooks. Authenticate with your secret API key in the `api-key` header (server only), or the publishable key from the browser SDK.',
     },
-    servers: [{ url: 'https://orion.obsidianpay.bz', description: 'Production' }],
+    servers: [
+      { url: 'https://sandbox.obsidianpay.bz', description: 'Sandbox (test data)' },
+      { url: 'https://orion.obsidianpay.bz', description: 'Production' },
+    ],
     tags: GATEWAY_TAGS.map(([name, description]) => ({ name, description })),
     paths,
     components: {
