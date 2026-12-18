@@ -43,6 +43,7 @@ const CORE = {
   'GET /api/v1/Transaction/account/{accountId}': ['Transactions', 'list-transactions', 'List transactions', "An account's transactions, newest first, a page at a time."],
   'GET /api/v1/Transaction/gas-tiers': ['Transactions', 'get-fee-tiers', 'Get escrow fee tiers', 'The fee and hold window of each escrow tier, for transfers and purchases with escrow.'],
   'GET /api/v1/cards': ['Cards', 'list-cards', 'List your cards', null],
+  'GET /api/v1/cards/{cardId}/transactions': ['Cards', 'list-card-transactions', "List a card's transactions", "The card's own payments, taps and online, newest first, with their refunds and dispute reversals. Paged like an account's history."],
   'GET /api/v1/cards/{cardId}': ['Cards', 'get-card', 'Get a card', 'Your own card, with its full number. Another card is not found.'],
   'POST /api/v1/cards/{cardId}/activate': ['Cards', 'activate-card', 'Activate a card', 'Re-enter the printed number. Five wrong numbers lock activation of that card for 15 minutes.'],
   'POST /api/v1/cards/{cardId}/freeze': ['Cards', 'freeze-card', 'Freeze a card', 'Stops all payments with the card at once. Safe to repeat.'],

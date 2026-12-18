@@ -114,6 +114,67 @@
         "description": "Your own card, with its full number. Another card is not found."
       }
     },
+    "/api/v1/cards/{cardId}/transactions": {
+      "get": {
+        "tags": [
+          "Cards"
+        ],
+        "parameters": [
+          {
+            "name": "cardId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransactionHistoryResponseApiResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "list-card-transactions",
+        "summary": "List a card's transactions",
+        "description": "The card's own payments, taps and online, newest first, with their refunds and dispute reversals. Paged like an account's history."
+      }
+    },
     "/api/v1/cards/{cardId}/activate": {
       "post": {
         "tags": [
@@ -3401,6 +3462,10 @@
             "nullable": true
           },
           "channel": {
+            "type": "string",
+            "nullable": true
+          },
+          "cardId": {
             "type": "string",
             "nullable": true
           }

@@ -83,6 +83,14 @@ Obsidian Pay staff only: cards are issued by Obsidian Pay, not requested through
 The response carries the full card number exactly once, for the print pipeline. It is
 never returned again.
 
+## Transactions
+
+### `GET /api/v1/cards/{cardId}/transactions?page=1&pageSize=20`
+
+The payments the card made, taps and online, newest first, with the refunds and dispute reversals
+of them. Same shape and paging as an [account's history](./transactions/reading.md), and each
+transaction carries `cardId`. Someone else's card is a `404`, like reading it.
+
 ## Activate
 
 ### `POST /api/v1/cards/{cardId}/activate`

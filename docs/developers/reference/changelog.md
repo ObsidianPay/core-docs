@@ -45,6 +45,11 @@ The Obsidian Pay API is served from **`https://obsidianpay.bz/api/v1`**. Paths a
 - Card activation locks for 15 minutes after five wrong numbers (`core::tessera::activate::locked`,
   429).
 
+### Card activity
+
+`GET /api/v1/cards/{cardId}/transactions` lists a card's own transactions with their refunds and
+reversals, and every transaction now carries the `cardId` that made it (absent when no card did).
+
 ### Disputes
 
 - `POST /api/v1/Transaction/{referenceId}/dispute` opens a dispute again. It was switched off by

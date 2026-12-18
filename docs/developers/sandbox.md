@@ -90,8 +90,8 @@ Refunds succeed straight away unless the request triggers a failure:
 Or [register](/api/core/register) your own: new accounts are verified straight away, with a BZ$500
 balance and a card.
 
-Your user ID, which the user and transaction endpoints take, is the access token's `sub` claim in
-production. Sandbox tokens aren't JWTs, so the sandbox's login answer adds a `userId` field instead.
+Your user ID, which the user and transaction endpoints take, is the access token's `sub` claim, in
+the sandbox as in production.
 
 What behaves differently from production:
 
